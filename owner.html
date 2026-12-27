@@ -2,15 +2,15 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f2"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Доступ и статистика · Квартиры в 3D</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="owner.css?v=17">
+<title>Вход · Квартиры в 3D</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=18"><link rel="stylesheet" href="owner.css?v=17">
 </head><body>
 <header><div class="wrap"><a class="logo" href="./"><img src="icon.svg" width="37" height="37" alt="">Квартиры в 3D</a><div class="right"><a href="./">К турам ↗</a><button id="leave" hidden>Выйти</button></div></div></header>
 <main class="wrap">
 <section id="gate">
-<div class="intro"><div class="tag">Только для владельца</div>
-<h1>Панель доступа</h1><p>Создавайте гостевые пароли и проверяйте историю просмотров.</p>
-<form id="signin"><label for="password">Пароль владельца</label><div class="field"><input type="password" id="password" placeholder="Отдельный пароль панели" required autocomplete="current-password"></div>
-<div role="alert" id="error"></div><button id="submit" class="primary">Открыть панель <span>→</span></button></form></div><img id="tower" src="tower.svg" alt=""></section>
+<div class="intro">
+<h1>Вход</h1>
+<form id="signin"><label for="password">Пароль</label><div class="field"><input type="password" id="password" required autocomplete="current-password"></div>
+<div role="alert" id="error"></div><button id="submit" class="primary">Войти <span>→</span></button></form></div><img id="tower" src="tower.svg" alt=""></section>
 <section id="dashboard" hidden>
 <div class="row heading"><h1>Доступ и статистика</h1><button class="primary" id="new">＋ Создать пароль</button></div>
 <div class="row controls"><select id="period" aria-label="Период"><option value="0">За всё время</option><option value="1">За 24 часа</option><option value="7">За 7 дней</option><option value="30">За 30 дней</option></select>
@@ -39,5 +39,5 @@
 <button class="primary" id="both">Скопировать приглашение</button></section>
 </dialog>
 <dialog id="confirm"><button class="close" aria-label="Закрыть">×</button><h2>Отключить доступ?</h2><p id="question"></p><button class="primary" id="disable">Отключить пароль</button></dialog>
-<script src="config.js?v=17"></script><script src="access.js?v=17"></script><script src="owner.js?v=17"></script>
+<script src="config.js?v=17"></script><script src="access.js?v=17"></script><script src="owner.js?v=18"></script>
 </body></html>

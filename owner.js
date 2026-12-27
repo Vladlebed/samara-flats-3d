@@ -103,7 +103,7 @@ $('signin').onsubmit=async e=>{
   user=u;$('password').value=''
   $('gate').hidden=true;$('dashboard').hidden=$('leave').hidden=false
   await refresh()
- }catch(err){$('error').textContent=err.message==='password'||err.message==='denied'?'Неверный пароль владельца.':failure}
+ }catch(err){$('error').textContent=err.message==='password'||err.message==='denied'?'Неверный пароль.':failure}
  finally{$('submit').disabled=false}
 }
 async function toggle(id,enabled){
