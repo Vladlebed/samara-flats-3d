@@ -7,7 +7,7 @@ Access.visit().catch(()=>{})
 
 const progress=$('wait').querySelector('progress')
 async function load(id,secret,size,signal){
- const res=await fetch('./'+id+'.bin?v=26',{signal,cache:'no-cache'})
+ const res=await fetch('./'+id+'.bin?v=28',{signal,cache:'no-cache'})
  if(!res.ok)throw Error('network')
  let bytes
  if(!size)bytes=new Uint8Array(await res.arrayBuffer())
@@ -46,7 +46,7 @@ $('unlock').onsubmit=async e=>{
   items=JSON.parse(content);key=k
   $('pw').value='';$('pw').type='password'
   $('gate').hidden=true;$('exit').hidden=$('catalog').hidden=false
-  $('catalog').innerHTML='<h1>Выберите жилой комплекс</h1><p>Начните прогулку по квартире или посмотрите макет сверху.</p><div class="cards"></div>'
+  $('catalog').innerHTML='<h1>Выберите жилой комплекс</h1><p>Начните прогулку по квартире или откройте макет.</p><div class="cards"></div>'
   items.forEach(({title,floor,info,photo},i)=>{
    const article=document.createElement('article')
    article.innerHTML=`<button class="cover" aria-label="Открыть ${title}"><img alt="" src="data:image/jpeg;base64,${photo}"><span>${floor} этаж</span></button><div class="details"><h2>${title}</h2><div class="meta">${info}</div><div class="actions"><button class="primary">Начать прогулку<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="secondary"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Макет</button></div></div>`
@@ -82,7 +82,7 @@ async function openTour(i,model){
  const signal=request.signal
  $('wait').hidden=false;progress.value=0
  $('wait').querySelector('h2').textContent=items[i].title
- $('wait').querySelector('p').textContent='Загружаем квартиру…'
+ $('wait').querySelector('p').textContent=model?'Загружаем макет…':'Загружаем квартиру…'
  document.documentElement.classList.add('tour-open')
  document.body.classList.add('inside')
  try{
@@ -92,7 +92,7 @@ async function openTour(i,model){
   $('wait').querySelector('p').textContent='Готовим модель…'
   frame=document.createElement('iframe')
   frame.title=items[i].title;frame.allowFullscreen=true
-  frame.srcdoc=html.replace('<body','<body data-start="'+(model?'model':'walk')+'"')
+  frame.srcdoc=html.replace('<body','<body data-start="'+(model?(i===0?'towers':'model'):'walk')+'"')
   const current=frame
   frame.onload=async()=>{
    if(signal.aborted)return
