@@ -7,7 +7,7 @@ Access.visit().catch(()=>{})
 
 const progress=$('wait').querySelector('progress')
 async function load(id,secret,size,signal){
- const res=await fetch('./'+id+'.bin?v=18',{signal,cache:'no-cache'})
+ const res=await fetch('./'+id+'.bin?v=25',{signal,cache:'no-cache'})
  if(!res.ok)throw Error('network')
  let bytes
  if(!size)bytes=new Uint8Array(await res.arrayBuffer())
