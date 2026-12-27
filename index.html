@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f2"><meta name="robots" content="noindex,nofollow">
 <title>Квартиры в 3D · Самара</title>
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=17">
 </head><body>
 <header><div class="wrap"><div class="logo"><img src="icon.svg" width="37" height="37" alt="">Квартиры в 3D</div><div class="right">
 <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.4 12 13 12 14m0 2.5h.01"/></svg>Управление</button>
@@ -18,18 +18,18 @@
 <label for="pw">Пароль</label><div class="field"><input id="pw" type="password" placeholder="Введите пароль" required autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" id="peek" aria-label="Показать пароль"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>
 <div role="alert" id="error"></div>
 <button class="primary" id="submit"><span>Войти</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-</form>
+<small class="notice">Учитываем переходы, входы и открытия туров. Для проверки доступа сохраняем случайную метку браузера.</small></form>
 </div>
 <img id="tower" src="tower.svg" alt="">
 </section>
 <section id="catalog" hidden></section>
 </main>
-<footer class="wrap"><span><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Самара</span><span>Виртуальные прогулки</span></footer>
+<footer class="wrap"><span><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Самара</span><a class="ownerlink" href="owner.html">Панель владельца ↗</a></footer>
 <dialog id="manual"><button id="close" aria-label="Закрыть">×</button><h2>Управление</h2>
 <p><b>На телефоне</b>Двигайтесь джойстиком слева. Для обзора ведите пальцем по экрану. На макете используйте два пальца для сдвига и масштаба.</p>
 <p><b>На компьютере</b>Ходите клавишами WASD или стрелками. Удерживайте кнопку мыши и тяните для обзора.</p>
 <p><b>Внутри квартиры</b>Нажмите на пол, чтобы подойти к точке. Повторное нажатие на название комнаты меняет ракурс.</p>
 <p><b>Рулетка и человек</b>Для замера выберите две точки. Чтобы оценить масштаб, поставьте фигуру ростом 178 см.</p></dialog>
 <section id="wait" hidden><button id="cancel">← К выбору ЖК</button><h2>Загружаем квартиру</h2><progress max="100" value="0"></progress><p role="status"></p></section>
-<script src="viewer.js"></script>
+<script src="config.js?v=17"></script><script src="access.js?v=17"></script><script src="viewer.js?v=17"></script>
 </body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f2"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Доступ и статистика · Квартиры в 3D</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="owner.css?v=17">
+</head><body>
+<header><div class="wrap"><a class="logo" href="./"><img src="icon.svg" width="37" height="37" alt="">Квартиры в 3D</a><div class="right"><a href="./">К турам ↗</a><button id="leave" hidden>Выйти</button></div></div></header>
+<main class="wrap">
+<section id="gate">
+<div class="intro"><div class="tag">Только для владельца</div>
+<h1>Панель доступа</h1><p>Создавайте гостевые пароли и проверяйте историю просмотров.</p>
+<form id="signin"><label for="password">Пароль владельца</label><div class="field"><input type="password" id="password" placeholder="Отдельный пароль панели" required autocomplete="current-password"></div>
+<div role="alert" id="error"></div><button id="submit" class="primary">Открыть панель <span>→</span></button></form></div><img id="tower" src="tower.svg" alt=""></section>
+<section id="dashboard" hidden>
+<div class="row heading"><h1>Доступ и статистика</h1><button class="primary" id="new">＋ Создать пароль</button></div>
+<div class="row controls"><select id="period" aria-label="Период"><option value="0">За всё время</option><option value="1">За 24 часа</option><option value="7">За 7 дней</option><option value="30">За 30 дней</option></select>
+<button id="refresh">↻ Обновить</button><span id="updated"></span></div>
+<div class="metrics" id="metrics"></div>
+<div role="status" id="message"></div>
+<h2>Гостевые пароли</h2>
+<p class="hint">Переходы считаются по персональной ссылке, входы и открытия — по введённому паролю. Приглашение можно отключить в любой момент.</p>
+<div id="passes"></div>
+<div class="row history"><h2>История</h2><select id="filter" aria-label="Фильтр истории"><option value="">Все пароли</option></select></div>
+<p class="hint">Время Самары. Один человек может использовать несколько браузеров. Очистка данных сайта и приватный режим тоже создают новую метку.</p>
+<div id="history"></div><button class="secondary" id="more" hidden>Показать ещё</button>
+<details><summary>Как читать показатели</summary>
+<p>Переход — загрузка страницы входа, включая обновления. Вход — сервер разрешил получить ключ по паролю. Открытие — загрузилась 3D-сцена из каталога, включая макет. Переходы между комнатами внутри тура отдельно не считаются.</p>
+<p>Общая ссылка не привязана к гостю. Распространяйте персональные ссылки, чтобы видеть, откуда заходят. Если ввели пароль от другого приглашения, в журнале появится отметка.</p>
+<p>Признаки пересылки стоит уточнить у получателя. Метка браузера случайная и не устанавливает личность. Счётчики относятся к этому сайту. Скачанные копии и предыдущие версии не учитываются. Отключение блокирует новые входы и открытия, уже загруженный тур останется доступным.</p></details>
+</section>
+</main>
+<dialog id="issue"><button class="close" aria-label="Закрыть">×</button>
+<form id="create"><h2>Новый пароль</h2><p>Выдайте каждому гостю отдельное приглашение. Название увидите только вы.</p>
+<label for="title">Метка гостя</label><div class="field"><input id="title" placeholder="Например, дизайнер" maxlength="48" autocomplete="off" required></div>
+<p id="bad" role="alert"></p><button class="primary">Сгенерировать</button></form>
+<section id="result" hidden><h2>Готово</h2><p>Сохраните пароль сейчас. После закрытия окна можно будет скопировать только ссылку.</p>
+<label for="code">Пароль гостя</label><div class="field"><input id="code" readonly><button data-copy="code">Копировать</button></div>
+<label for="url">Персональная ссылка</label><div class="field"><input id="url" readonly><button data-copy="url">Копировать</button></div>
+<button class="primary" id="both">Скопировать приглашение</button></section>
+</dialog>
+<dialog id="confirm"><button class="close" aria-label="Закрыть">×</button><h2>Отключить доступ?</h2><p id="question"></p><button class="primary" id="disable">Отключить пароль</button></dialog>
+<script src="config.js?v=17"></script><script src="access.js?v=17"></script><script src="owner.js?v=17"></script>
+</body></html>

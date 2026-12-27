@@ -1,0 +1,1 @@
+const backend=Object.freeze({"apiKey":"AIzaSyBL663uz3sxGjCDhdIcPBV8QcY41nmU_SI","databaseURL":"https://samara-tours-9d42a-default-rtdb.europe-west1.firebasedatabase.app","email":"owner@samara-tours-9d42a.invalid"})

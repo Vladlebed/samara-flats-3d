@@ -1,10 +1,13 @@
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder()
-let key,items,frame,request
+let key,items,frame,request,session
+// Count the initial page load, including an invitation fragment, once per page.
+Access.visit().catch(()=>{})
+
 const progress=$('wait').querySelector('progress')
 async function load(id,secret,size,signal){
- const res=await fetch('./'+id+'.bin',{signal,cache:'no-cache'})
+ const res=await fetch('./'+id+'.bin?v=17',{signal,cache:'no-cache'})
  if(!res.ok)throw Error('network')
  let bytes
  if(!size)bytes=new Uint8Array(await res.arrayBuffer())
@@ -20,10 +23,6 @@ async function load(id,secret,size,signal){
    $('wait').querySelector('p').textContent=Math.round(100*pos/size)+' %'
   }
   if(pos!==size)throw Error('network')
- }
- if(typeof secret==='string'){
-  const material=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey'])
-  secret=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes.slice(0,16),iterations:600000},material,{name:'AES-GCM',length:256},false,['decrypt'])
  }
  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28),additionalData:enc.encode(id)},secret,bytes.subarray(28))
  const data=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -42,7 +41,8 @@ $('unlock').onsubmit=async e=>{
  $('submit').disabled=true;$('submit').firstChild.textContent='Проверяем…'
  try{
   if(!window.crypto?.subtle||!window.DecompressionStream)throw Error('unsupported')
-  const [k,content]=await load('catalog',$('pw').value.trim())
+  session=await Access.login($('pw').value.trim())
+  const [k,content]=await load('catalog',session.key)
   items=JSON.parse(content);key=k
   $('pw').value='';$('pw').type='password'
   $('gate').hidden=true;$('exit').hidden=$('catalog').hidden=false
@@ -56,7 +56,7 @@ $('unlock').onsubmit=async e=>{
   })
   window.scrollTo(0,0)
  }catch(err){
-  $('error').textContent=err.name==='OperationError'?'Неверный пароль. Попробуйте ещё раз.':err.message==='unsupported'?'Откройте сайт в актуальном Safari или Chrome по HTTPS.':'Не удалось загрузить данные. Повторите попытку.'
+  $('error').textContent=err.message==='denied'||err.name==='OperationError'?'Неверный пароль или доступ отключён.':err.message==='unsupported'?'Откройте сайт в актуальном Safari или Chrome по HTTPS.':'Не удалось загрузить данные. Повторите попытку.'
  }finally{$('submit').disabled=false;$('submit').firstChild.textContent='Войти'}
 }
 function back(){
@@ -67,7 +67,7 @@ function back(){
 }
 window.onpopstate=back
 $('cancel').onclick=()=>history.back()
-$('exit').onclick=()=>{back();key=items=null;$('catalog').replaceChildren();location.replace(location.pathname)}
+$('exit').onclick=()=>{back();session=key=items=null;$('catalog').replaceChildren();$('catalog').hidden=$('exit').hidden=true;$('gate').hidden=false;$('pw').focus()}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function openTour(i,model){
  history.pushState({tour:i},'',location.pathname+'#tour')
@@ -85,7 +85,29 @@ async function openTour(i,model){
   frame=document.createElement('iframe')
   frame.title=items[i].title;frame.allowFullscreen=true
   frame.srcdoc=html.replace('<body','<body data-start="'+(model?'model':'walk')+'"')
-  frame.onload=()=>{if(!signal.aborted){$('wait').hidden=true;frame.focus()}}
+  const current=frame
+  frame.onload=async()=>{
+   if(signal.aborted)return
+   const body=current.contentDocument.body
+   if(!body.classList.contains('ready'))await new Promise(resolve=>{
+    const observer=new MutationObserver(()=>{if(body.classList.contains('ready'))finish()})
+    const timer=setTimeout(finish,30000)
+    function finish(){clearTimeout(timer);observer.disconnect();resolve()}
+    observer.observe(body,{attributes:true,attributeFilter:['class']})
+    signal.addEventListener('abort',finish,{once:true})
+   })
+   if(signal.aborted)return
+   if(!body.classList.contains('ready')){current.remove();$('wait').querySelector('p').textContent='Не удалось запустить 3D. Проверьте поддержку WebGL 2.';return}
+   try{
+    await session.opened(i,model)
+    if(!signal.aborted){current.style.visibility='visible';$('wait').hidden=true;current.focus()}
+   }catch(err){
+    if(signal.aborted)return
+    current.remove()
+    $('wait').querySelector('p').textContent=err.message==='denied'?'Доступ отключён или сеанс истёк. Войдите заново.':'Нет связи с сервисом доступа. Повторите попытку.'
+   }
+  }
+  frame.style.visibility='hidden'
   document.body.append(frame)
  }catch(e){if(!signal.aborted)$('wait').querySelector('p').textContent='Не удалось открыть квартиру. Вернитесь к выбору ЖК и повторите вход.'}
 }
