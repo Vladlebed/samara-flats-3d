@@ -7,7 +7,7 @@ Access.visit().catch(()=>{})
 
 const progress=$('wait').querySelector('progress')
 async function load(id,secret,size,signal){
- const res=await fetch('./'+id+'.bin?v=25',{signal,cache:'no-cache'})
+ const res=await fetch('./'+id+'.bin?v=26',{signal,cache:'no-cache'})
  if(!res.ok)throw Error('network')
  let bytes
  if(!size)bytes=new Uint8Array(await res.arrayBuffer())
@@ -63,19 +63,27 @@ function back(){
  request?.abort();request=null
  frame?.remove();frame=null
  $('wait').hidden=true
+ document.documentElement.classList.remove('tour-open')
  document.body.classList.remove('inside')
 }
-window.onpopstate=back
-$('cancel').onclick=()=>history.back()
+window.addEventListener('tour-close',back)
+// The loading screen belongs to the outer document, before the iframe is visible.
+window.addEventListener('touchstart',e=>{
+ if(!request||!e.cancelable||e.touches.length!==1)return
+ const x=e.touches[0].clientX
+ if((x<=24||x>=innerWidth-24)&&!e.target.closest('button'))e.preventDefault()
+},{capture:true,passive:false})
+$('cancel').onclick=back
 $('exit').onclick=()=>{back();session=key=items=null;$('catalog').replaceChildren();$('catalog').hidden=$('exit').hidden=true;$('gate').hidden=false;$('pw').focus()}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function openTour(i,model){
- history.pushState({tour:i},'',location.pathname+'#tour')
+ if(request)return
  request=new AbortController()
  const signal=request.signal
  $('wait').hidden=false;progress.value=0
  $('wait').querySelector('h2').textContent=items[i].title
  $('wait').querySelector('p').textContent='Загружаем квартиру…'
+ document.documentElement.classList.add('tour-open')
  document.body.classList.add('inside')
  try{
   const [,html]=await load('tour'+i,key,items[i].bytes,signal)

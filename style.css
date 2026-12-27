@@ -73,3 +73,9 @@ h1{font-size:38px;margin:12px 0}.tag{font-size:10px}.intro p,#catalog p{font-siz
 @media(max-width:390px){.logo{font-size:14px}#exit{padding-left:7px}.right{gap:7px}body:has(#exit:not([hidden])) #help{font-size:0}.actions button{font-size:13px}.details{padding:15px}.meta{font-size:12px}}
 @media(max-height:520px) and (orientation:landscape){#tower{display:none}#gate{display:block}header .wrap{height:58px}.intro{margin:auto;max-width:465px}.intro h1{font-size:33px;margin:8px 0}form{margin-top:14px}.tag,footer.wrap{display:none}}
 .notice{display:block;color:#63736e;font-size:12px;line-height:1.45;margin:14px 0}
+
+.tour-app,.tour-app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tour-app input,.tour-app textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+html.tour-open,html.tour-open body,html.tour-open iframe{overscroll-behavior:none}
+html.tour-open{overflow:hidden}
+body.inside #wait{touch-action:none}
