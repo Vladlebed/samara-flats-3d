@@ -7,7 +7,7 @@ Access.visit().catch(()=>{})
 
 const progress=$('wait').querySelector('progress')
 async function load(id,secret,size,signal){
- const res=await fetch('./'+id+'.bin?v=30',{signal,cache:'no-cache'})
+ const res=await fetch('./'+id+'.bin?v=34',{signal,cache:'no-cache'})
  if(!res.ok)throw Error('network')
  let bytes
  if(!size)bytes=new Uint8Array(await res.arrayBuffer())
@@ -52,6 +52,19 @@ $('unlock').onsubmit=async e=>{
    article.innerHTML=`<button class="cover" aria-label="Открыть ${title}"><img alt="" src="data:image/jpeg;base64,${photo}"><span>${floor} этаж</span></button><div class="details"><h2>${title}</h2><div class="meta">${info}</div><div class="actions"><button class="primary">Начать прогулку<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="secondary"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Макет</button></div></div>`
    article.querySelector('.primary').onclick=article.querySelector('.cover').onclick=()=>openTour(i,false)
    article.querySelector('.secondary').onclick=()=>openTour(i,true)
+   const places=i===0
+    ? [['michurina','Мичурина'],['sun','Солнце в № 306']]
+    : [['rock','Дом рока'],['stop','Остановка'],['night','Зимний вечер'],['route','От лифтов до двери']]
+   const shortcuts=document.createElement('div')
+   shortcuts.className='shortcuts'
+   for(const [start,label] of places){
+    const button=document.createElement('button')
+    button.textContent=label
+    button.dataset.place=start
+    button.onclick=()=>openTour(i,start==='rock'||start==='stop',start)
+    shortcuts.append(button)
+   }
+   article.querySelector('.details').append(shortcuts)
    $('catalog').querySelector('.cards').append(article)
   })
   window.scrollTo(0,0)
@@ -76,7 +89,7 @@ window.addEventListener('touchstart',e=>{
 $('cancel').onclick=back
 $('exit').onclick=()=>{back();session=key=items=null;$('catalog').replaceChildren();$('catalog').hidden=$('exit').hidden=true;$('gate').hidden=false;$('pw').focus()}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-async function openTour(i,model){
+async function openTour(i,model,start=model?(i===0?'towers':'model'):'walk'){
  if(request)return
  request=new AbortController()
  const signal=request.signal
@@ -92,7 +105,7 @@ async function openTour(i,model){
   $('wait').querySelector('p').textContent='Готовим модель…'
   frame=document.createElement('iframe')
   frame.title=items[i].title;frame.allowFullscreen=true
-  frame.srcdoc=html.replace('<body','<body data-start="'+(model?(i===0?'towers':'model'):'walk')+'"')
+  frame.srcdoc=html.replace('<body','<body data-start="'+start+'"')
   const current=frame
   frame.onload=async()=>{
    if(signal.aborted)return

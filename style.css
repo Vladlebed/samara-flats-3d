@@ -79,3 +79,7 @@ h1{font-size:38px;margin:12px 0}.tag{font-size:10px}.intro p,#catalog p{font-siz
 html.tour-open,html.tour-open body,html.tour-open iframe{overscroll-behavior:none}
 html.tour-open{overflow:hidden}
 body.inside #wait{touch-action:none}
+
+.shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.shortcuts button{color:var(--green);background:#edf3ef;min-height:38px;padding:8px 12px;border-radius:11px;font-size:14px}
+.shortcuts button:hover,.shortcuts button:focus-visible{background:#dcebe3}
